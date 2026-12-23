@@ -5,11 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guide | WikiSeed</title>
-  <meta name="description" content="How to open Wikimedia dumps, check a download and help seed WikiSeed torrents.">
+  <meta name="description" content="How to open Wikimedia dumps, check that a download is complete and seed WikiSeed torrents.">
   <link rel="canonical" href="https://wikiseed.app/guide/">
   <link rel="alternate" type="text/markdown" href="/guide/index.md">
   <meta property="og:title" content="Guide | WikiSeed">
-  <meta property="og:description" content="How to open Wikimedia dumps, check a download and help seed WikiSeed torrents.">
+  <meta property="og:description" content="How to open Wikimedia dumps, check that a download is complete and seed WikiSeed torrents.">
   <meta property="og:url" content="https://wikiseed.app/guide/">
   <link rel="icon" href="/favicon.ico" sizes="50x50">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -40,77 +40,78 @@
 <main id="main" class="wrap">
     <div class="page-head">
       <h1>Guide</h1>
-      <p class="lead">How to open the files, check that they're intact, and help keep them available. The first part works for dumps from Wikimedia too.</p>
+      <p class="lead">This guide explains how to open the different types of dump files, how to check that a download is complete, and how to help keep the files available by seeding them. The section on opening files also applies to dumps that were downloaded directly from Wikimedia.</p>
     </div>
 
     <section aria-labelledby="opening">
       <h2 id="opening">Opening the files</h2>
       <h3><code>.zim</code></h3>
-      <p>Open it with the <a href="https://kiwix.org">Kiwix</a> app, for desktop and phones. You can browse and search it like the website, without internet.</p>
+      <p>ZIM files can be opened with the <a href="https://kiwix.org">Kiwix</a> app, which is available for computers and phones. The app lets you browse and search a wiki in the same way as on its website, without an internet connection.</p>
 
       <h3><code>.xml.bz2</code> and <code>.xml.7z</code></h3>
-      <p>These hold wikitext, not finished pages. Full-history files grow many times over when unpacked, so read them as a stream:</p>
+      <p>These files contain the pages as wikitext, which is the source text that editors write, rather than as finished web pages. Files with the full history become many times larger when they are unpacked, so it is better to read them directly from the compressed file. The following commands show the first 100 lines of a file without unpacking all of it:</p>
       <pre><code>bzcat FILE.xml.bz2 | head -n 100</code></pre>
       <pre><code>7z e -so FILE.xml.7z | head -n 100</code></pre>
+      <p>There are several tools for working with these files:</p>
       <ul>
-        <li>For plain text: <a href="https://github.com/attardi/wikiextractor">WikiExtractor</a></li>
-        <li>For your own programs, in Python: <a href="https://pypi.org/project/mwxml/">mwxml</a></li>
-        <li>For your own wiki: MediaWiki's <a href="https://www.mediawiki.org/wiki/Manual:ImportDump.php">importDump.php</a>, which is slow for big wikis</li>
+        <li><a href="https://github.com/attardi/wikiextractor">WikiExtractor</a> extracts the plain text of the articles.</li>
+        <li><a href="https://pypi.org/project/mwxml/">mwxml</a> is a Python library for reading the files in your own programs.</li>
+        <li><a href="https://www.mediawiki.org/wiki/Manual:ImportDump.php">importDump.php</a> is a script that comes with MediaWiki and imports the pages into your own wiki. It takes a long time for large wikis.</li>
       </ul>
 
       <h3><code>.sql.gz</code></h3>
-      <p>Database tables, such as links and categories. Load them into MariaDB or MySQL:</p>
+      <p>These files contain tables from a wiki's database, such as its links and categories. They can be loaded into MariaDB or MySQL with the following command:</p>
       <pre><code>zcat FILE.sql.gz | mysql DATABASE</code></pre>
 
       <h3><code>.json.tar.gz</code></h3>
-      <p>The Enterprise HTML dumps. Each file is one namespace of one wiki, with one page per line as JSON. To see the first:</p>
+      <p>This is the format of the Enterprise HTML dumps. Each file contains the pages from one namespace of one wiki, with one page in JSON format on every line. The following command shows the first page in a file:</p>
       <pre><code>tar xzOf FILE.json.tar.gz | head -n 1</code></pre>
     </section>
 
     <section aria-labelledby="contents">
       <h2 id="contents">What's in a WikiSeed torrent</h2>
-      <p>The dump files are exactly as Wikimedia published them. WikiSeed adds:</p>
+      <p>The dump files in a WikiSeed torrent are identical to the ones that Wikimedia published. WikiSeed adds the following files to each torrent:</p>
       <dl class="pairs">
-        <div><dt><code>SOURCES.json</code></dt><dd>Where each file came from, its size and its checksums</dd></div>
-        <div><dt><code>README.txt</code></dt><dd>What the torrent holds</dd></div>
-        <div><dt><code>LICENSE.txt</code></dt><dd>The licenses of the content</dd></div>
-        <div><dt><code>VERSION.txt</code></dt><dd>The version of WikiSeed that made it</dd></div>
-        <div><dt><code>.pad</code></dt><dd>Only shown by some programs. It's filler that lines the files up inside the torrent. You can delete it.</dd></div>
+        <div><dt><code>SOURCES.json</code></dt><dd>This file lists where each dump file was downloaded from, along with its size and checksums.</dd></div>
+        <div><dt><code>README.txt</code></dt><dd>This file describes the contents of the torrent.</dd></div>
+        <div><dt><code>LICENSE.txt</code></dt><dd>This file explains which licenses apply to the content.</dd></div>
+        <div><dt><code>VERSION.txt</code></dt><dd>This file states which version of the WikiSeed software created the torrent.</dd></div>
+        <div><dt><code>.pad</code></dt><dd>These files only align the other files inside the torrent and contain no information. Only some torrent programs show them, and they can be deleted once you have stopped seeding the torrent.</dd></div>
       </dl>
     </section>
 
     <section aria-labelledby="checking">
       <h2 id="checking">Checking a download</h2>
-      <p>Torrent programs check every piece by themselves. For a file from Internet Archive, work out its checksum:</p>
+      <p>Torrent programs automatically check every part of a download. If you downloaded a file from Internet Archive instead, you can calculate its checksum with the following command:</p>
       <pre><code>sha256sum FILE</code></pre>
-      <p>On a Mac, that's <code>shasum -a 256 FILE</code>. Compare the result with <code>sha256_wikiseed</code> for that file in <code>SOURCES.json</code>. Where Wikimedia published a checksum of its own, that's in there too.</p>
+      <p>On a Mac, the command is <code>shasum -a 256 FILE</code>. Compare the result with the value of <code>sha256_wikiseed</code> for that file in <code>SOURCES.json</code>. If the two values are the same, the file is complete and undamaged. <code>SOURCES.json</code> also includes the checksum from Wikimedia for every file where Wikimedia published one.</p>
     </section>
 
     <section aria-labelledby="seeding">
       <h2 id="seeding">Seeding</h2>
-      <p>There are no torrents yet. When there are:</p>
+      <p>Seeding means sharing the files that you have downloaded with other people who use the same torrent. WikiSeed has not published any torrents yet, but once they are available, you can seed one by following these steps:</p>
       <ol>
-        <li>Install a torrent program, such as <a href="https://www.qbittorrent.org/">qBittorrent</a>.</li>
-        <li>Pick a torrent on the <a href="/dumps/">Dumps</a> page and open its magnet link. Those with few seeders need you most.</li>
-        <li>Leave the program running after the download is done. That's seeding.</li>
-        <li>If nobody connects to you, forward the program's port on your router.</li>
+        <li>Install a torrent program such as <a href="https://www.qbittorrent.org/">qBittorrent</a>.</li>
+        <li>Choose a torrent on the <a href="/dumps/">Dumps</a> page and open its magnet link. Torrents with few seeders need the most help.</li>
+        <li>Leave the program running after the download has finished, so that other people can download the files from you.</li>
+        <li>If other people are unable to connect to you, you may need to forward the port that the program uses on your router.</li>
       </ol>
-      <p>The torrents also name Internet Archive as a source, so they can be downloaded when nobody is seeding.</p>
+      <p>The torrents also use Internet Archive as a source, which means that they can still be downloaded when nobody is seeding them.</p>
     </section>
 
     <section aria-labelledby="programs">
       <h2 id="programs">For programs and AI agents</h2>
-      <p>Every page is also available as Markdown. Add <code>index.md</code> to its address, such as <a href="/guide/index.md">wikiseed.app/guide/index.md</a>, or send <code>Accept: text/markdown</code>. <a href="/llms.txt">llms.txt</a> has an overview.</p>
-      <p>Once there are torrents, two JSON files list them:</p>
+      <p>Every page on this website is also available in Markdown format. To get it, add <code>index.md</code> to the address of the page, such as <a href="/guide/index.md">wikiseed.app/guide/index.md</a>, or send the header <code>Accept: text/markdown</code> with the request. The file <a href="/llms.txt">llms.txt</a> contains an overview of the website for AI agents.</p>
+      <p>Once WikiSeed has published torrents, the following two JSON files will contain information about them:</p>
       <dl class="pairs">
-        <div><dt><a href="https://cdn.wikiseed.app/status/public.json">Status</a></dt><dd>How many torrents there are, how big they are and how many have enough seeders</dd></div>
-        <div><dt><a href="https://cdn.wikiseed.app/manifest/latest.json">Manifest</a></dt><dd>Every torrent with its magnet link and seeders, and every file with its size, checksum and address on Internet Archive</dd></div>
+        <div><dt><a href="https://cdn.wikiseed.app/status/public.json">Status</a></dt><dd>This file contains the number of torrents, their total size and how many of them have enough seeders.</dd></div>
+        <div><dt><a href="https://cdn.wikiseed.app/manifest/latest.json">Manifest</a></dt><dd>This file lists every torrent with its magnet link and number of seeders, and every file with its size, checksum and address on Internet Archive.</dd></div>
       </dl>
     </section>
 
     <section aria-labelledby="licenses">
       <h2 id="licenses">Using the content</h2>
-      <p>Most text is under CC BY-SA 4.0, and much of it under the GFDL as well. Wikinews is under CC BY 2.5, and Wikidata's structured data is CC0. Pictures have licenses of their own. <a href="https://dumps.wikimedia.org/legal.html">Wikimedia's page on licenses</a> has the details.</p>
+      <p>Most of the text on Wikimedia's projects is licensed under CC BY-SA 4.0, and much of it is also available under the GFDL. The text on Wikinews is licensed under CC BY 2.5, and the structured data on Wikidata is available under CC0. Every image has its own license, which is stated on its description page. More information is available on <a href="https://dumps.wikimedia.org/legal.html">Wikimedia's page about licenses</a>.</p>
     </section>
   </main>
 

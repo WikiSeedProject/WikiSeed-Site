@@ -2,29 +2,29 @@
 
 > WikiSeed is an independent project that preserves the database dumps of all Wikimedia projects, in every language, and shares them through torrents and Internet Archive. It is not affiliated with the Wikimedia Foundation.
 
-Every page is available as Markdown: add `index.md` to its address, or send `Accept: text/markdown`.
+Every page on this website is also available in Markdown format. To get it, add `index.md` to the address of the page or send the header `Accept: text/markdown` with the request.
 
-To find out whether there are torrents yet, fetch the status file. A 404 means that nothing has been published so far. Until then, dumps are available from https://dumps.wikimedia.org/.
+The status file listed under "Data" shows whether WikiSeed has published any torrents. If the request returns a 404 error, nothing has been published yet, and recent dumps can be downloaded from https://dumps.wikimedia.org/ instead.
 
 ## Pages
 
-- [Home](https://wikiseed.app/index.md): what WikiSeed is and why it exists
-- [Dumps](https://wikiseed.app/dumps/index.md): the kinds of Wikimedia dumps, what is in them and how long Wikimedia keeps them
-- [Guide](https://wikiseed.app/guide/index.md): opening, checking and seeding dump files
-- [Status](https://wikiseed.app/status/index.md): how many torrents there are and how well they are seeded
-- [Accounts](https://wikiseed.app/accounts/index.md): the official accounts. Files from any other account are not from WikiSeed
-- [Contact](https://wikiseed.app/contact/index.md): how to reach WikiSeed
+- [Home](https://wikiseed.app/index.md): An introduction to WikiSeed and the reasons for the project.
+- [Dumps](https://wikiseed.app/dumps/index.md): A list of all torrents and a description of every type of Wikimedia dump and dataset, including how long Wikimedia keeps the files.
+- [Guide](https://wikiseed.app/guide/index.md): Instructions for opening dump files, checking downloads and seeding torrents.
+- [Status](https://wikiseed.app/status/index.md): The number of torrents, their total size and how many of them have enough seeders.
+- [Accounts](https://wikiseed.app/accounts/index.md): A list of the official WikiSeed accounts. Files from any other account are not from WikiSeed.
+- [Contact](https://wikiseed.app/contact/index.md): How to contact WikiSeed by email.
 
 ## Data
 
-- [Status](https://cdn.wikiseed.app/status/public.json): JSON, small. `collection` has `total_torrents`, `healthy_torrents` and `total_size_bytes`. `by_project` has the same per project, and `recent_additions` the newest ten
-- [Manifest](https://cdn.wikiseed.app/manifest/latest.json): JSON, can be large. Every torrent and every file in it
+- [Status](https://cdn.wikiseed.app/status/public.json): A small JSON file. The `collection` object contains `total_torrents`, `healthy_torrents` and `total_size_bytes`. The `by_project` object contains the number of `torrents` and `healthy` torrents for each project, and `recent_additions` lists the ten newest torrents.
+- [Manifest](https://cdn.wikiseed.app/manifest/latest.json): A JSON file that lists every torrent and every file in it. This file can be large.
 
-Each entry of `torrents` in the manifest has:
+Each entry in the `torrents` list of the manifest contains the following fields:
 
 - `id`, `name`, `project` (such as `wikipedia`), `period` (the date of the dump), `created_at`
 - `source_type`: `legacy` (SQL and XML dumps), `xml_current`, `xml_history` (content exports), `zim` (Kiwix) or `other`
 - `magnet`, `torrent_url`, `total_size_bytes`, `seeder_count`, `health_status`
 - `files`: for each file `filename`, `wiki` (such as `enwiki`, null for ZIM files), `language`, `size_bytes`, `sha256_wikiseed`, `ia_url` (direct download from Internet Archive) and `wikimedia_source_url`
 
-Dump files can be hundreds of gigabytes. Check the size, and ask the user before starting a download.
+Some dump files are hundreds of gigabytes in size. Please check the size of a file and ask the user for permission before starting a download.

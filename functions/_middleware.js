@@ -3,7 +3,7 @@
 // They can send "Accept: text/markdown", or add index.md to the address. Browsers
 // get the HTML as before. The Markdown is made from the HTML on each request, so
 // there is nothing to keep in step.
-import { date, load, MANIFEST_URL, size, STATUS_URL } from "../js/data.js";
+import { count, date, load, MANIFEST_URL, size, STATUS_URL } from "../js/data.js";
 
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
@@ -65,8 +65,9 @@ async function liveState({ pathname }) {
     const { updated_at, collection: c } = status;
     return {
       hide: "none",
-      text: `Torrents: ${c.total_torrents}, ${size(c.total_size_bytes)} in total. ${c.healthy_torrents} have enough seeders. `
-        + `Updated ${date(updated_at)}.\n\nAll of them, with magnet links and files, as JSON: ${MANIFEST_URL}\n\n`,
+      text: `WikiSeed has published ${count(c.total_torrents, "torrent")} with a total size of ${size(c.total_size_bytes)}. `
+        + `The number of torrents with enough seeders is ${c.healthy_torrents}. These numbers were last updated on ${date(updated_at)}.\n\n`
+        + `The full list of torrents, including their magnet links and files, is available as JSON at ${MANIFEST_URL}\n\n`,
     };
   } catch {
     return { hide: "none", show: "failed" };

@@ -13,7 +13,7 @@ function start({ updated_at, collection, by_project, recent_additions }) {
     el("td", { class: "num" }, p.torrents.toLocaleString("en")),
     el("td", { class: "num" }, p.healthy.toLocaleString("en")))));
   document.querySelector("#recent").append(...recent_additions.map((t) => el("li", {}, `${t.id}, ${date(t.created_at)}`)));
-  document.querySelector("#updated").textContent = `Updated ${date(updated_at)}. ${count(Object.keys(by_project).length, "project")}.`;
+  document.querySelector("#updated").textContent = `These numbers cover ${count(Object.keys(by_project).length, "project")} and were last updated on ${date(updated_at)}.`;
   document.querySelector("#none").hidden = true;
   document.querySelector("#numbers").hidden = false;
 }
