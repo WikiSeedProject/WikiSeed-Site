@@ -67,32 +67,28 @@
       <h2 id="kinds">What's in the dumps</h2>
       <dl class="pairs">
         <div id="exports">
-          <dt>Content exports</dt>
+          <dt><a href="https://dumps.wikimedia.org/other/mediawiki_content_history/readme.html">Content exports</a></dt>
           <dd>
-            <p>The replacement for XML dumps. Every wiki, every month, with either the current version of each page or its full history. Since November 2026 they come out around the 10th, so that wikis have time to remove abuse and private information first.</p>
-            <p class="quiet">Wikimedia keeps ~5 months.</p>
+            <p>The MediaWiki Content File Exports contain the wikitext and metadata of every page on every public Wikimedia wiki in XML format. They are published every month in two versions, one with only the current revision of each page and one with the full revision history. Since November 2026, each release is delayed by 7 to 10 days so that the administrators of each wiki have time to hide abusive or private content before it is published. Wikimedia keeps these files for about five months.</p>
           </dd>
         </div>
         <div id="sql-xml">
-          <dt>SQL and XML dumps (Legacy)</dt>
+          <dt><a href="https://dumps.wikimedia.org/backup-index.html">SQL and XML dumps (Legacy)</a></dt>
           <dd>
-            <p>The original format: one folder per wiki and date, with the pages as XML and the database tables around them as SQL.</p>
-            <p>Wikimedia will stop publishing the full-history and all-pages XML dumps <a href="https://wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset">after January 2027</a>. The other files continue.</p>
-            <p class="quiet">Wikimedia keeps 7 to 10 months, depending on the wiki.</p>
+            <p>The legacy dumps contain the pages of every public Wikimedia wiki as XML files, together with SQL files of the database tables that store links, categories and other information about each page. Wikimedia keeps these files for 7 to 10 months, depending on the wiki.</p>
+            <p>Wikimedia will stop publishing the full-history and all-pages XML dumps <a href="https://wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset">after January 2027</a>, while the other files will continue to be published.</p>
           </dd>
         </div>
-        
         <div id="zim">
-          <dt>Kiwix ZIM files</dt>
+          <dt><a href="https://dumps.wikimedia.org/other/kiwix/zim/">Kiwix ZIM files</a></dt>
           <dd>
-            <p>Whole wikis packed by <a href="https://kiwix.org">Kiwix</a> for reading offline, with or without pictures. If you only want to read Wikipedia, get one of these.</p>
-            <p class="quiet">Wikimedia keeps the newest two of each.</p>
+            <p><a href="https://kiwix.org">Kiwix</a> packages entire wikis into ZIM files that can be read and searched without an internet connection, either with or without images. These files are the best choice for anyone who only wants to read Wikipedia offline. Wikimedia keeps the two most recent versions of each file.</p>
           </dd>
         </div>
         <div id="enterprise">
-          <dt>Enterprise HTML dumps</dt>
+          <dt><a href="https://dumps.wikimedia.org/other/enterprise_html/">Enterprise HTML dumps</a></dt>
           <dd>
-            <p>Articles as finished HTML, with templates already filled in, from Wikimedia Enterprise. They cover 900 wikis: articles, files, templates and categories. Wikimedia stopped publishing them on 24 March 2025. Four sets are left, and older ones are gone from its server.</p>
+            <p>The Enterprise HTML dumps contain articles, files, templates and categories from 900 wikis as finished HTML, in the form that readers see them. Wikimedia stopped publishing them on its dump server on 24 March 2025. The four sets below are still available, but all earlier ones have been removed. The <a href="https://enterprise.wikimedia.com/docs/data-dictionary/">data dictionary</a> explains the fields in the files.</p>
             <div class="scroll">
               <table class="plain">
                 <thead>
@@ -106,13 +102,345 @@
                 </tbody>
               </table>
             </div>
-            <p><a href="https://dumps.wikimedia.org/other/enterprise_html/">The dumps at Wikimedia</a>, <a href="https://enterprise.wikimedia.com/docs/data-dictionary/">what the fields mean</a></p>
           </dd>
         </div>
-        <div id="other">
-          <dt>Everything else</dt>
+      </dl>
+    </section>
+
+    <section aria-labelledby="other">
+      <h2 id="other">Everything else</h2>
+      <p>Wikimedia also publishes many smaller datasets, and its server still holds files from projects that have ended. WikiSeed plans to archive all of them. The information below was last checked in December 2026.</p>
+
+      <h3>Wikidata and Wikimedia Commons</h3>
+      <dl class="pairs">
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/wikibase/wikidatawiki/">Wikidata entities</a></dt>
           <dd>
-            <p><a href="https://dumps.wikimedia.org/other/pageviews/">Page views</a>, <a href="https://dumps.wikimedia.org/other/wikibase/">Wikidata as JSON and RDF</a>, <a href="https://dumps.wikimedia.org/other/mediawiki_history/">edit histories as tables</a>, search indexes, <a href="https://dumps.wikimedia.org/other/static_html_dumps/">HTML copies from 2008 and before</a>, and <a href="https://dumps.wikimedia.org/other/">dozens of smaller sets</a>.</p>
+            <p>This dataset contains every item, property and lexeme in Wikidata in both JSON and RDF formats. A smaller version called "truthy" only includes the best-ranked values and leaves out qualifiers and references. New files are published every week and are kept for about six weeks.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/wikibase/commonswiki/">Commons structured data</a></dt>
+          <dd>
+            <p>This dataset contains the structured data attached to files on Wikimedia Commons, such as captions and what each file depicts. It is published every week in JSON and RDF formats, and the files are kept for about ten weeks.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/commons_impact_metrics/readme.html">Commons Impact Metrics</a></dt>
+          <dd>
+            <p>These monthly statistics show how media files from selected Commons categories are edited, used and viewed across the Wikimedia projects. The categories are chosen together with people who work with galleries, libraries, archives and museums. The data goes back to November 2023.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/machinevision/">Commons image labels</a></dt>
+          <dd>
+            <p>These tables contain the labels that Google's image recognition service suggested for images on Wikimedia Commons, along with the decisions of the people who reviewed them. The last files are from March 2024.</p>
+          </dd>
+        </div>
+      </dl>
+
+      <h3>Page lists and search data</h3>
+      <dl class="pairs">
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/incr/">Daily additions and changes</a></dt>
+          <dd>
+            <p>These files contain the revisions that were added to each wiki on a given day, in the same XML format as the legacy dumps. Wikimedia considers them experimental and keeps them for about 40 days.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/pagetitles/">Article titles</a></dt>
+          <dd>
+            <p>This is a list of the titles of all articles on each wiki. A new list is published every day and kept for about three months.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/mediatitles/">File titles</a></dt>
+          <dd>
+            <p>This is a list of the titles of all file pages on each wiki. It is also published every day and kept for about three months.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/imageinfo/">Uploaded files</a></dt>
+          <dd>
+            <p>These lists contain the name and upload date of every media file stored on each wiki. They are published every week, and the oldest ones still available are from May 2026.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/categoriesrdf/">Categories</a></dt>
+          <dd>
+            <p>This dataset describes the categories on each wiki and how they are connected to each other in RDF format. A full set is published every week and kept for about ten weeks, and smaller files with only the changes are published every day.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/cirrus_search_index/">Search indexes</a></dt>
+          <dd>
+            <p>These files contain the data behind Wikimedia's search engine, including the plain text of the pages on each wiki. They are published every week and kept for about four weeks. The <a href="https://dumps.wikimedia.org/other/cirrussearch/">previous version of this dataset</a>, which was last updated in December 2025, is also still available.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/shorturls/">Short URLs</a></dt>
+          <dd>
+            <p>This is a list of all shortened links made with Wikimedia's w.wiki service and the full addresses that they lead to. It is published every week and kept for about seven weeks.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/contenttranslation/">Content translations</a></dt>
+          <dd>
+            <p>This dataset contains the text of articles that were translated with Wikipedia's Content Translation tool, including the original text, the machine translation and the version that the translator wrote. It is published every week in JSON and TMX formats, and the files are kept for about three months.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/growthmentorship/">Mentor assignments</a></dt>
+          <dd>
+            <p>Many wikis assign an experienced editor to each new editor as a mentor. These tables record which mentor was assigned to which new editor, using their user IDs. They are published every week and kept for about three months.</p>
+          </dd>
+        </div>
+      </dl>
+
+      <h3>Traffic statistics</h3>
+      <dl class="pairs">
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/pageview_complete/readme.html">Pageview complete</a></dt>
+          <dd>
+            <p>This dataset combines Wikimedia's current and older page view statistics into one consistent format. It contains the number of views of each page for every hour, and the files that are currently available begin in December 2011.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/pageviews/readme.html">Pageviews</a></dt>
+          <dd>
+            <p>These files contain the number of views of each page for every hour since May 2015. Traffic that Wikimedia identified as automated is not included.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/mediacounts/readme.html">Media requests</a></dt>
+          <dd>
+            <p>These daily files show how often each image, video and audio file was requested from Wikimedia's servers. The data goes back to January 2015.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/unique_devices/readme.html">Unique devices</a></dt>
+          <dd>
+            <p>These files contain daily and monthly estimates of how many different devices visited each Wikimedia project. The estimates are made without assigning an ID to any visitor, and the data goes back to December 2015.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/clickstream/readme.html">Clickstream</a></dt>
+          <dd>
+            <p>This dataset shows how readers arrive at Wikipedia articles and which links they follow from one article to the next. It is published every month and goes back to November 2017. It started with 5 language editions of Wikipedia and now covers 40.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/pagecounts-raw/">Pagecounts</a></dt>
+          <dd>
+            <p>This is the original dataset of page views, with hourly numbers from December 2007 to August 2016. Some of the files do not include visits to the mobile site, and automated traffic was not removed.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/pagecounts-all-sites/">Pagecounts for all sites</a></dt>
+          <dd>
+            <p>This dataset uses the same format as Pagecounts but also includes the mobile sites. It covers September 2014 to August 2016.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/pagecounts-ez/">Pagecounts-EZ</a></dt>
+          <dd>
+            <p>This is a more compact version of the older page view data, with corrections for periods when the servers failed to count every visit. It was maintained by Erik Zachte and has not been updated since September 2020.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/pagecounts-new/">Pagecounts from November 2012</a></dt>
+          <dd>
+            <p>This is a separate set of hourly page counts that only covers 20 to 26 November 2012.</p>
+          </dd>
+        </div>
+      </dl>
+
+      <h3>Editing statistics and research</h3>
+      <dl class="pairs">
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/mediawiki_history/readme.html">MediaWiki history</a></dt>
+          <dd>
+            <p>This dataset is a record of the edits, page changes and account changes on Wikimedia's wikis since 2001, including page moves, deletions, renames and blocks. It does not contain the text of the pages. A new version with the complete history is published every month, and Wikimedia keeps the latest two.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/geoeditors/readme.html">Editors by country</a></dt>
+          <dd>
+            <p>These monthly files show approximately how many people edit each wiki from each country. The numbers are given as ranges, and some countries are left out. The data goes back to January 2018.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/wikistats_1/">Wikistats 1</a></dt>
+          <dd>
+            <p>Wikistats was Wikimedia's original statistics website, and it has since been replaced by a newer version. These files contain the data and reports that it produced until early 2019.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/surveys/">Editor surveys</a></dt>
+          <dd>
+            <p>This folder contains the answers to three surveys of Wikipedia editors from 2011 and 2012, together with the documentation for each survey.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/docs/">Mobile research</a></dt>
+          <dd>
+            <p>This is a report by the Wikimedia Foundation from November 2011 about how people in India and Brazil use the internet and Wikipedia on their phones.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/fundraising/">Fundraising data</a></dt>
+          <dd>
+            <p>This folder contains daily donation totals from Wikimedia's fundraisers between 2008 and 2012, and lists of individual donations from 2008 to 2010 that show the date, amount, country and payment type. It also contains screenshots from the 2010 and 2011 fundraisers. An <a href="https://dumps.wikimedia.org/other/fundraising.20120213/">earlier copy of the folder</a> is available as well.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/articlefeedback/">Article ratings</a></dt>
+          <dd>
+            <p>These files contain the ratings that readers gave to articles on the English Wikipedia between March and September 2011. Readers could rate how well sourced, neutral, complete and readable an article was.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/aft_feedback/">Article comments</a></dt>
+          <dd>
+            <p>These tables contain the comments that readers left about articles on the English, German and French Wikipedias through a later version of the same feedback tool. They were exported in May 2020.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/diffdb/">Revision differences</a></dt>
+          <dd>
+            <p>This dataset contains the text that was added and removed by edits to the English Wikipedia. It was created in October and November 2011.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/educationprogram/">Education Program</a></dt>
+          <dd>
+            <p>The Education Program was used to organize courses in which students edited Wikipedia. These tables contain the courses, institutions, instructors and students from 21 wikis, and were exported in September 2018. A separate folder has <a href="https://dumps.wikimedia.org/other/wep/">lists of users who signed up or took part in 2011</a>.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/wikichallenge/">Wikipedia Participation Challenge</a></dt>
+          <dd>
+            <p>In 2011, Wikimedia held a competition to predict how many edits Wikipedia editors would make in the future. This folder contains the final submissions, including their code.</p>
+          </dd>
+        </div>
+      </dl>
+
+      <h3>Older dumps and copies</h3>
+      <dl class="pairs">
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/archive/">Dumps from 2001 to 2010</a></dt>
+          <dd>
+            <p>These are some of the oldest copies of Wikimedia's databases, beginning with Wikipedia in February 2001. Their formats vary because the software behind Wikipedia changed several times during those years.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/static_html_dumps/">Static HTML dumps</a></dt>
+          <dd>
+            <p>These are copies of Wikimedia's wikis as plain HTML pages, which were made between November 2006 and June 2008.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/sep11wiki/20071116/">September 11 wiki</a></dt>
+          <dd>
+            <p>This is a dump from November 2007 of the wiki that Wikimedia hosted in memory of the September 11 attacks, which no longer exists.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/wikitech/">Wikitech</a></dt>
+          <dd>
+            <p>Wikitech is the wiki where Wikimedia documents its servers and technical systems. These dumps have been made every day since July 2024, and there are also <a href="https://dumps.wikimedia.org/other/static/wikitech/">two static copies from 2009</a>.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/openzim/kiwix/">Early ZIM files</a></dt>
+          <dd>
+            <p>These are six of the first ZIM files made by Kiwix, dated between 2008 and 2010. They include a selection of Wikipedia articles for schools and early versions of the Arabic, English, French, Hebrew and Italian Wikipedias.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/multistream/">Multistream dump from 2011</a></dt>
+          <dd>
+            <p>This is a copy of the English Wikipedia from December 2011 in the multistream format, which makes it possible to read a single article without unpacking the entire file.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/experimental/enwiki/">Database import files from 2013</a></dt>
+          <dd>
+            <p>This is a copy of the English Wikipedia from February 2013 that was converted into SQL and tab-separated files, so that it could be loaded into a database more easily.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/testfiles/">Test files</a></dt>
+          <dd>
+            <p>These are small samples of the dumps of various wikis from April 2016, which were made for testing.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/sitemaps/">Italian Wikipedia sitemap</a></dt>
+          <dd>
+            <p>This is a sitemap from August 2018, which lists the addresses of the pages on the Italian Wikipedia for search engines.</p>
+          </dd>
+        </div>
+      </dl>
+
+      <h3>Images and scans</h3>
+      <dl class="pairs">
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/poty/">Picture of the Year</a></dt>
+          <dd>
+            <p>These archives contain the images that competed in the Picture of the Year contest on Wikimedia Commons in each year from 2006 to 2011.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/media/contest_winners/WLM/">Wiki Loves Monuments winners</a></dt>
+          <dd>
+            <p>This folder contains the winning photographs of the 2014 Wiki Loves Monuments contest in four screen sizes. The title, author, country and license are written on each image.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/scanset/">Encyclopædia Britannica (1911)</a></dt>
+          <dd>
+            <p>This is a 27 GB archive with scans of the 1911 edition of the Encyclopædia Britannica.</p>
+          </dd>
+        </div>
+      </dl>
+
+      <h3>Software</h3>
+      <dl class="pairs">
+        <div>
+          <dt><a href="https://releases.wikimedia.org/mediawiki/">MediaWiki releases</a></dt>
+          <dd>
+            <p>MediaWiki is the software that runs Wikipedia and the other Wikimedia projects. This folder contains its releases from version 1.0 to the present.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://releases.wikimedia.org/mobile/">Mobile apps</a></dt>
+          <dd>
+            <p>This folder contains older versions of the Wikipedia apps for Android, iOS, Windows 8 and the BlackBerry PlayBook.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/misc/">Subversion repositories</a></dt>
+          <dd>
+            <p>Wikimedia managed its source code with Subversion before it moved to Git. These files contain the old repositories of MediaWiki, Pywikipedia and Wikimedia's version of MySQL, and were exported in June 2015.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/codereview/">Code reviews</a></dt>
+          <dd>
+            <p>These tables contain the comments and approvals that developers gave on changes to the source code in Subversion. They were exported in April 2020.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/bugzilla/">Bugzilla</a></dt>
+          <dd>
+            <p>Bugzilla was Wikimedia's bug tracker before it was replaced by Phabricator. This folder contains its database from May 2015 with the email addresses removed, and a static copy of its pages from March 2022.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><a href="https://dumps.wikimedia.org/other/tools/">MWDumper</a></dt>
+          <dd>
+            <p>MWDumper is a program that can filter the XML dumps and convert them to SQL. This folder contains several versions of it from between 2005 and 2013.</p>
           </dd>
         </div>
       </dl>
@@ -123,7 +451,7 @@
     <div class="wrap">
       <p>WikiSeed is an independent preservation project. It is not affiliated with or endorsed by the Wikimedia Foundation.</p>
       <p>This page updated by Ian Hoyle on 23 December 2026. Text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/WikiSeedProject">WikiSeed on GitHub</a></p>
-      <p>Generative AI (Claude, controlled by a human) was utilized in the planning, creation, and execution of this project.</p>
+      <p>Generative AI (Claude, controlled by a human) assisted in the planning, creation, and execution of this project.</p>
     </div>
   </footer>
 </body>
