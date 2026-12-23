@@ -1,7 +1,8 @@
 # WikiSeed-Site
 
 The website at [wikiseed.app](https://wikiseed.app). Plain HTML, CSS and a little
-JavaScript: no build step, no dependencies.
+JavaScript: no build step, no dependencies. One Pages Function serves the pages
+as Markdown.
 
 Cloudflare Pages publishes `main` as it is, and makes a preview of every other
 branch.
@@ -12,13 +13,14 @@ branch.
 npx wrangler pages dev .
 ```
 
-Any static file server works too, except for the redirects and the 404 page.
+Any static file server works too, except for the redirects, the 404 page and the
+Markdown.
 
 ## Changing a page
 
 The header and footer are repeated in every page, so change them everywhere. The
-state of the project is written out in three places: the steps in `index.html`,
-and the elements with the ID `none` in `dumps/` and `status/`.
+state of the project is written out in the elements with the ID `none` in `dumps/`
+and `status/`, and under "Seeding" in `guide/`.
 
 ## Live data
 
@@ -34,6 +36,16 @@ a torrent. Until then they show the text in the HTML.
 The bucket behind `cdn.wikiseed.app` needs a CORS rule that allows `GET` from
 `https://wikiseed.app`. Without it browsers can't read these files, and only the
 copy on GitHub is used.
+
+## AI agents
+
+- `functions/_middleware.js` makes Markdown out of a page when a program asks for
+  it, with `Accept: text/markdown` or by adding `index.md` to the address.
+- `_routes.json` lists what doesn't go through it.
+- `llms.txt`, `robots.txt` and `sitemap.xml` are written by hand. A new page has to
+  be added to `llms.txt` and `sitemap.xml`.
+
+Test it with [isitagentready.com](https://isitagentready.com/).
 
 ## Font
 
