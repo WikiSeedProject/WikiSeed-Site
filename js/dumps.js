@@ -52,7 +52,7 @@ function show() {
   const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
   const hits = torrents.filter((t) => (!kind.value || t.source_type === kind.value) && words.every((w) => t.haystack.includes(w)));
   list.replaceChildren(...hits.slice(0, shown).map(entry));
-  found.textContent = hits.length ? count(hits.length, "torrent") : "No torrent matches that.";
+  found.textContent = hits.length ? count(hits.length, "torrent") : "No torrents match your search.";
   more.hidden = hits.length <= shown;
 }
 
