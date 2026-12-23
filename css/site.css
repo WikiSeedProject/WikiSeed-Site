@@ -137,6 +137,12 @@ table.plain .num { text-align: right; }
 .files td:first-child { overflow-wrap: anywhere; min-width: 14rem; }
 button { padding: .55rem 1.1rem; font: inherit; font-weight: 600; color: var(--page); background: var(--leaf); border: 0; border-radius: 4px; cursor: pointer; }
 
+/* Quote */
+.quote { margin: 0; padding-left: 1.5rem; border-left: 4px solid var(--seed); }
+.quote blockquote { margin: 0; }
+.quote p { margin: 0 0 .5rem; font-size: 1.2rem; line-height: 1.5; }
+.quote figcaption { color: var(--text-2); }
+
 /* Status */
 .totals { display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; margin: 0 0 2.5rem; }
 .totals div { display: flex; flex-direction: column-reverse; }
