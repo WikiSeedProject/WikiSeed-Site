@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide | WikiSeed</title>
+  <meta name="description" content="How to open Wikimedia dumps, check a download and help seed WikiSeed torrents.">
+  <link rel="canonical" href="https://wikiseed.app/guide/">
+  <meta property="og:title" content="Guide | WikiSeed">
+  <meta property="og:description" content="How to open Wikimedia dumps, check a download and help seed WikiSeed torrents.">
+  <meta property="og:url" content="https://wikiseed.app/guide/">
+  <link rel="icon" href="/favicon.ico" sizes="50x50">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4c5 5 19-1 24 8 3 6-1 11-5 12C15 27 2 23 4 4Zm9 9c5 5 11 1 15 15" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        WikiSeed
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/dumps/">Dumps</a></li>
+          <li><a href="/guide/" aria-current="page">Guide</a></li>
+          <li><a href="/status/">Status</a></li>
+          <li><a href="/accounts/">Accounts</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Guide</h1>
+      <p class="lead">How to open the files, check that they're intact, and help keep them available. The first part works for dumps from Wikimedia too.</p>
+    </div>
+
+    <section aria-labelledby="opening">
+      <h2 id="opening">Opening the files</h2>
+      <h3><code>.zim</code></h3>
+      <p>Open it with the <a href="https://kiwix.org">Kiwix</a> app, for desktop and phones. You can browse and search it like the website, without internet.</p>
+
+      <h3><code>.xml.bz2</code> and <code>.xml.7z</code></h3>
+      <p>These hold wikitext, not finished pages. Full-history files grow many times over when unpacked, so read them as a stream:</p>
+      <pre><code>bzcat FILE.xml.bz2 | head -n 100</code></pre>
+      <pre><code>7z e -so FILE.xml.7z | head -n 100</code></pre>
+      <ul>
+        <li>For plain text: <a href="https://github.com/attardi/wikiextractor">WikiExtractor</a></li>
+        <li>For your own programs, in Python: <a href="https://pypi.org/project/mwxml/">mwxml</a></li>
+        <li>For your own wiki: MediaWiki's <a href="https://www.mediawiki.org/wiki/Manual:ImportDump.php">importDump.php</a>, which is slow for big wikis</li>
+      </ul>
+
+      <h3><code>.sql.gz</code></h3>
+      <p>Database tables, such as links and categories. Load them into MariaDB or MySQL:</p>
+      <pre><code>zcat FILE.sql.gz | mysql DATABASE</code></pre>
+
+      <h3><code>.json.tar.gz</code></h3>
+      <p>The Enterprise HTML dumps. Each file is one namespace of one wiki, with one page per line as JSON. To see the first:</p>
+      <pre><code>tar xzOf FILE.json.tar.gz | head -n 1</code></pre>
+    </section>
+
+    <section aria-labelledby="contents">
+      <h2 id="contents">What's in a WikiSeed torrent</h2>
+      <p>The dump files are exactly as Wikimedia published them. WikiSeed adds:</p>
+      <dl class="pairs">
+        <div><dt><code>SOURCES.json</code></dt><dd>Where each file came from, its size and its checksums</dd></div>
+        <div><dt><code>README.txt</code></dt><dd>What the torrent holds</dd></div>
+        <div><dt><code>LICENSE.txt</code></dt><dd>The licenses of the content</dd></div>
+        <div><dt><code>VERSION.txt</code></dt><dd>The version of WikiSeed that made it</dd></div>
+        <div><dt><code>.pad</code></dt><dd>Only shown by some programs. It's filler that lines the files up inside the torrent. You can delete it.</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="checking">
+      <h2 id="checking">Checking a download</h2>
+      <p>Torrent programs check every piece by themselves. For a file from Internet Archive, work out its checksum:</p>
+      <pre><code>sha256sum FILE</code></pre>
+      <p>On a Mac, that's <code>shasum -a 256 FILE</code>. Compare the result with <code>sha256_wikiseed</code> for that file in <code>SOURCES.json</code>. Where Wikimedia published a checksum of its own, that's in there too.</p>
+    </section>
+
+    <section aria-labelledby="seeding">
+      <h2 id="seeding">Seeding</h2>
+      <p>There are no torrents yet. When there are:</p>
+      <ol>
+        <li>Install a torrent program, such as <a href="https://www.qbittorrent.org/">qBittorrent</a>.</li>
+        <li>Pick a torrent on the <a href="/dumps/">Dumps</a> page and open its magnet link. Those with few seeders need you most.</li>
+        <li>Leave the program running after the download is done. That's seeding.</li>
+        <li>If nobody connects to you, forward the program's port on your router.</li>
+      </ol>
+      <p>The torrents also name Internet Archive as a source, so they can be downloaded when nobody is seeding.</p>
+    </section>
+
+    <section aria-labelledby="licenses">
+      <h2 id="licenses">Using the content</h2>
+      <p>Most text is under CC BY-SA 4.0, and much of it under the GFDL as well. Wikinews is under CC BY 2.5, and Wikidata's structured data is CC0. Pictures have licenses of their own. <a href="https://dumps.wikimedia.org/legal.html">Wikimedia's page on licenses</a> has the details.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>WikiSeed is an independent preservation project. It is not affiliated with or endorsed by the Wikimedia Foundation.</p>
+      <p>This page updated by Ian Hoyle on 23 December 2026. Text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/WikiSeedProject">WikiSeed on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+
+</html>

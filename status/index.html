@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status | WikiSeed</title>
+  <meta name="description" content="How far WikiSeed is, and how well its torrents are seeded.">
+  <link rel="canonical" href="https://wikiseed.app/status/">
+  <meta property="og:title" content="Status | WikiSeed">
+  <meta property="og:description" content="How far WikiSeed is, and how well its torrents are seeded.">
+  <meta property="og:url" content="https://wikiseed.app/status/">
+  <link rel="icon" href="/favicon.ico" sizes="50x50">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/status.js"></script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4c5 5 19-1 24 8 3 6-1 11-5 12C15 27 2 23 4 4Zm9 9c5 5 11 1 15 15" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        WikiSeed
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/dumps/">Dumps</a></li>
+          <li><a href="/guide/">Guide</a></li>
+          <li><a href="/status/" aria-current="page">Status</a></li>
+          <li><a href="/accounts/">Accounts</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Status</h1>
+    </div>
+
+    <div id="none">
+      <p class="lead">WikiSeed is downloading the dumps to its server. It hasn't made any torrents yet.</p>
+      <p>Once it has, this page will show how many there are, how big they are and how many have enough seeders.</p>
+    </div>
+    <div class="notice" id="failed" hidden>
+      <p>The live numbers can't be loaded right now. Try again in a few minutes.</p>
+    </div>
+
+    <div id="numbers" hidden>
+      <dl class="totals" id="totals"></dl>
+      <p class="quiet" id="updated"></p>
+      <section aria-labelledby="by-project">
+        <h2 id="by-project">By project</h2>
+        <div class="scroll">
+          <table class="plain">
+            <thead>
+              <tr><th scope="col">Project</th><th scope="col" class="num">Torrents</th><th scope="col" class="num">With enough seeders</th></tr>
+            </thead>
+            <tbody id="projects"></tbody>
+          </table>
+        </div>
+      </section>
+      <section aria-labelledby="newest">
+        <h2 id="newest">Newest torrents</h2>
+        <ul id="recent"></ul>
+        <p><a href="/dumps/">All torrents</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>WikiSeed is an independent preservation project. It is not affiliated with or endorsed by the Wikimedia Foundation.</p>
+      <p>This page updated by Ian Hoyle on 23 December 2026. Text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/WikiSeedProject">WikiSeed on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+
+</html>
