@@ -1,0 +1,8 @@
+# Search engines and AI agents are welcome.
+# An overview for agents: https://wikiseed.app/llms.txt
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+
+Sitemap: https://wikiseed.app/sitemap.xml

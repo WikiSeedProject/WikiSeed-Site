@@ -7,6 +7,7 @@
   <title>Guide | WikiSeed</title>
   <meta name="description" content="How to open Wikimedia dumps, check a download and help seed WikiSeed torrents.">
   <link rel="canonical" href="https://wikiseed.app/guide/">
+  <link rel="alternate" type="text/markdown" href="/guide/index.md">
   <meta property="og:title" content="Guide | WikiSeed">
   <meta property="og:description" content="How to open Wikimedia dumps, check a download and help seed WikiSeed torrents.">
   <meta property="og:url" content="https://wikiseed.app/guide/">
@@ -97,6 +98,16 @@
       <p>The torrents also name Internet Archive as a source, so they can be downloaded when nobody is seeding.</p>
     </section>
 
+    <section aria-labelledby="programs">
+      <h2 id="programs">For programs and AI agents</h2>
+      <p>Every page is also available as Markdown. Add <code>index.md</code> to its address, such as <a href="/guide/index.md">wikiseed.app/guide/index.md</a>, or send <code>Accept: text/markdown</code>. <a href="/llms.txt">llms.txt</a> has an overview.</p>
+      <p>Once there are torrents, two JSON files list them:</p>
+      <dl class="pairs">
+        <div><dt><a href="https://cdn.wikiseed.app/status/public.json">Status</a></dt><dd>How many torrents there are, how big they are and how many have enough seeders</dd></div>
+        <div><dt><a href="https://cdn.wikiseed.app/manifest/latest.json">Manifest</a></dt><dd>Every torrent with its magnet link and seeders, and every file with its size, checksum and address on Internet Archive</dd></div>
+      </dl>
+    </section>
+
     <section aria-labelledby="licenses">
       <h2 id="licenses">Using the content</h2>
       <p>Most text is under CC BY-SA 4.0, and much of it under the GFDL as well. Wikinews is under CC BY 2.5, and Wikidata's structured data is CC0. Pictures have licenses of their own. <a href="https://dumps.wikimedia.org/legal.html">Wikimedia's page on licenses</a> has the details.</p>
@@ -107,6 +118,7 @@
     <div class="wrap">
       <p>WikiSeed is an independent preservation project. It is not affiliated with or endorsed by the Wikimedia Foundation.</p>
       <p>This page updated by Ian Hoyle on 23 December 2026. Text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/WikiSeedProject">WikiSeed on GitHub</a></p>
+      <p>Generative AI (Claude, controlled by a human) was utilized in the planning, creation, and execution of this project.</p>
     </div>
   </footer>
 </body>

@@ -5,11 +5,11 @@
 const CDN = "https://cdn.wikiseed.app";
 const GITHUB = "https://raw.githubusercontent.com/WikiSeedProject/wikiseed-manifest/main";
 
-const MANIFEST = [`${CDN}/manifest/latest.json`, `${GITHUB}/manifest/latest.json`];
-const STATUS = [`${CDN}/status/public.json`];
+export const MANIFEST_URL = `${CDN}/manifest/latest.json`;
+export const STATUS_URL = `${CDN}/status/public.json`;
 
 // The parsed file, or null if none was published. Throws if no address answers.
-async function load(addresses) {
+export async function load(addresses) {
   let answered = false;
   for (const url of addresses) {
     try {
@@ -24,11 +24,11 @@ async function load(addresses) {
   throw new Error("no address answered");
 }
 
-export const loadManifest = () => load(MANIFEST);
+export const loadManifest = () => load([MANIFEST_URL, `${GITHUB}/manifest/latest.json`]);
 
 export async function loadStatus() {
   try {
-    const status = await load(STATUS);
+    const status = await load([STATUS_URL]);
     if (status) return status;
   } catch {
     // Fall through: the same numbers can be worked out from the manifest.
