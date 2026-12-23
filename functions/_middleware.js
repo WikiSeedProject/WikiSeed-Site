@@ -88,7 +88,7 @@ const VOID = new Set(["br", "hr", "img", "input", "wbr"]);
 // Knows the elements this site uses. Anything else comes out as its text.
 async function toMarkdown(page, url, live) {
   let title = "", description = "", out = "", text = "";
-  let skipping = 0, verbatim = false, cells = null, inHead = false;
+  let skipping = 0, verbatim = false, cells = null, inHead = false, level = 1;
   const lists = [];
 
   const newBlock = () => { out = out.trimEnd(); if (out) out += "\n\n"; };
@@ -99,7 +99,7 @@ async function toMarkdown(page, url, live) {
   };
 
   const write = {
-    h1: (e) => heading(e, 1), h2: (e) => heading(e, 2), h3: (e) => heading(e, 3), dt: (e) => heading(e, 3),
+    h1: (e) => heading(e, 1), h2: (e) => heading(e, 2), h3: (e) => heading(e, 3), dt: (e) => heading(e, level + 1, level),
     p: block, dd: block, figcaption: block, div: block, section: block,
     a: (e) => {
       const href = e.getAttribute("href");
@@ -136,9 +136,10 @@ async function toMarkdown(page, url, live) {
     },
     td: cell, th: cell,
   };
-  function heading(e, level) {
+  function heading(e, depth, remembered = depth) {
+    level = remembered;
     newBlock();
-    out += `${"#".repeat(level)} `;
+    out += `${"#".repeat(depth)} `;
     e.onEndTag(newBlock);
   }
   function block(e) {
