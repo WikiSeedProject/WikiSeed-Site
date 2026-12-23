@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dumps | WikiSeed</title>
+  <meta name="description" content="The torrents WikiSeed has made, and what is in each kind of Wikimedia dump.">
+  <link rel="canonical" href="https://wikiseed.app/dumps/">
+  <meta property="og:title" content="Dumps | WikiSeed">
+  <meta property="og:description" content="The torrents WikiSeed has made, and what is in each kind of Wikimedia dump.">
+  <meta property="og:url" content="https://wikiseed.app/dumps/">
+  <link rel="icon" href="/favicon.ico" sizes="50x50">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/dumps.js"></script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4c5 5 19-1 24 8 3 6-1 11-5 12C15 27 2 23 4 4Zm9 9c5 5 11 1 15 15" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        WikiSeed
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/dumps/" aria-current="page">Dumps</a></li>
+          <li><a href="/guide/">Guide</a></li>
+          <li><a href="/status/">Status</a></li>
+          <li><a href="/accounts/">Accounts</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Dumps</h1>
+      <p class="lead">Every torrent WikiSeed makes will be listed here, with links to the same files on Internet Archive.</p>
+    </div>
+
+    <section aria-labelledby="torrents">
+      <h2 id="torrents">Torrents</h2>
+      <div class="notice" id="none">
+        <p><strong>No torrents yet.</strong> WikiSeed is still downloading the dumps. Until there are torrents, you can get recent files from <a href="https://dumps.wikimedia.org/">dumps.wikimedia.org</a>.</p>
+      </div>
+      <div class="notice" id="failed" hidden>
+        <p><strong>The list can't be loaded right now.</strong> Try again in a few minutes. WikiSeed's files are also on its <a href="/accounts/">Internet Archive account</a>.</p>
+      </div>
+      <div id="torrents-found" hidden>
+        <div class="filters">
+          <label>Search by wiki, language or date <input type="search" id="search" autocomplete="off"></label>
+          <label>Kind of dump <select id="kind"><option value="">All kinds</option></select></label>
+        </div>
+        <p class="quiet" id="found" role="status"></p>
+        <ul class="torrents" id="torrent-list"></ul>
+        <button type="button" id="more" hidden>Show more</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="kinds">
+      <h2 id="kinds">What's in the dumps</h2>
+      <p class="quiet">How long Wikimedia keeps each kind is what its server had on 23 December 2026.</p>
+      <dl class="pairs">
+        <div id="sql-xml">
+          <dt>SQL and XML dumps</dt>
+          <dd>
+            <p>The original format: one folder per wiki and date, with the pages as XML and the database tables around them as SQL. Six of the XML files, the full history among them, end with the set of 1 December 2026. The SQL tables and the files with only the current articles continue.</p>
+            <p class="quiet">Wikimedia keeps 7 to 10 months, depending on the wiki.</p>
+          </dd>
+        </div>
+        <div id="exports">
+          <dt>Content exports</dt>
+          <dd>
+            <p>The replacement for those XML files. Every wiki, every month, with either the current version of each page or its full history. Since November 2026 they come out around the 10th, so that wikis have time to remove abuse and private information first.</p>
+            <p class="quiet">Wikimedia keeps 5 months.</p>
+          </dd>
+        </div>
+        <div id="zim">
+          <dt>Kiwix ZIM files</dt>
+          <dd>
+            <p>Whole wikis packed by <a href="https://kiwix.org">Kiwix</a> for reading offline, with or without pictures. If you only want to read Wikipedia, get one of these.</p>
+            <p class="quiet">Wikimedia keeps the newest two of each.</p>
+          </dd>
+        </div>
+        <div id="enterprise">
+          <dt>Enterprise HTML dumps</dt>
+          <dd>
+            <p>Articles as finished HTML, with templates already filled in, from Wikimedia Enterprise. They cover 900 wikis: articles, files, templates and categories. Wikimedia stopped publishing them on 24 March 2025. Four sets are left, and older ones are gone from its server.</p>
+            <div class="scroll">
+              <table class="plain">
+                <thead>
+                  <tr><th scope="col">Date</th><th scope="col" class="num">Files</th><th scope="col" class="num">Compressed</th></tr>
+                </thead>
+                <tbody class="num">
+                  <tr><td>1 February 2025</td><td class="num">3,268</td><td class="num">976 GB</td></tr>
+                  <tr><td>20 February 2025</td><td class="num">3,268</td><td class="num">979 GB</td></tr>
+                  <tr><td>1 March 2025</td><td class="num">3,269</td><td class="num">985 GB</td></tr>
+                  <tr><td>20 March 2025</td><td class="num">3,269</td><td class="num">986 GB</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><a href="https://dumps.wikimedia.org/other/enterprise_html/">The dumps at Wikimedia</a>, <a href="https://enterprise.wikimedia.com/docs/data-dictionary/">what the fields mean</a></p>
+          </dd>
+        </div>
+        <div id="other">
+          <dt>Everything else</dt>
+          <dd>
+            <p><a href="https://dumps.wikimedia.org/other/pageviews/">Page views</a>, <a href="https://dumps.wikimedia.org/other/wikibase/">Wikidata as JSON and RDF</a>, <a href="https://dumps.wikimedia.org/other/mediawiki_history/">edit histories as tables</a>, search indexes, <a href="https://dumps.wikimedia.org/other/static_html_dumps/">HTML copies from 2008 and before</a>, and <a href="https://dumps.wikimedia.org/other/">dozens of smaller sets</a>.</p>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>WikiSeed is an independent preservation project. It is not affiliated with or endorsed by the Wikimedia Foundation.</p>
+      <p>This page updated by Ian Hoyle on 23 December 2026. Text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/WikiSeedProject">WikiSeed on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+
+</html>
