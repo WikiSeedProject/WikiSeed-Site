@@ -47,7 +47,9 @@ copy on GitHub is used.
 
 Test it with [isitagentready.com](https://isitagentready.com/).
 
-## Font
+## Fonts
 
-[Archivo](https://github.com/Omnibus-Type/Archivo), under the SIL Open Font
-License in `fonts/LICENSE.txt`.
+Headlines are in [Montserrat](https://github.com/JulietaUla/Montserrat) and all other
+text is in [Source Serif 4](https://github.com/adobe-fonts/source-serif). Commands and
+file names in the Guide use the reader's own monospace font. Both fonts are under the SIL
+Open Font License, and their licenses are in `fonts/`.
